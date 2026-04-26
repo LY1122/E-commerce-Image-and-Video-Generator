@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 14% 7%;
+    --foreground: 0 0% 98%;
+    --card: 230 14% 9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 230 14% 9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 346 99% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 10% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 230 10% 15%;
+    --muted-foreground: 230 10% 65%;
+    --accent: 175 90% 56%;
+    --accent-foreground: 230 14% 7%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 10% 20%;
+    --input: 230 10% 15%;
+    --ring: 346 99% 58%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans, Inter, system-ui, sans-serif);
+    background-image: radial-gradient(circle at 20% 10%, rgba(254, 44, 85, 0.09), transparent 55%),
+      radial-gradient(circle at 85% 80%, rgba(37, 244, 238, 0.07), transparent 55%),
+      radial-gradient(circle at 50% 50%, rgba(155, 77, 255, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(254, 44, 85, 0.35);
+    color: white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/15 bg-white/[0.07] backdrop-blur-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, #fe2c55 0%, #ff5a8a 35%, #9b4dff 70%, #25f4ee 100%);
+    background-size: 200% 200%;
+    animation: gradient-pan 8s ease infinite;
+  }
+
+  .neon-ring {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 10px 40px -10px rgba(254, 44, 85, 0.35),
+      0 20px 60px -20px rgba(37, 244, 238, 0.2);
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .no-drag {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Consistent focus ring for all interactive elements that opt-in */
+  .focus-ring:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px rgb(15 15 22),
+      0 0 0 4px rgba(254, 44, 85, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
